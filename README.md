@@ -96,6 +96,3 @@ All classes in the supplied source files use the package
 -   The payment method checks login and product-selection status; it
     does not process a real payment.
 
-## Author
-
-Suraj Kadam
