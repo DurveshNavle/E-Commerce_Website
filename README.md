@@ -1,100 +1,101 @@
-# E-commerce Registration Testing
+# E-Commerce Application Testing
 
 ## Project Overview
 
-This project contains TestNG test cases for the **Registration** module
-of an e-commerce application. The tests verify that the registration
-function accepts valid details and rejects invalid, duplicate, or empty
-details.
+This project is a simple Java-based e-commerce application with TestNG
+test cases. It demonstrates basic e-commerce workflows, including user
+registration, login, logout, product display, product search, product
+selection, and payment validation.
 
-## Technology Used
+## Features
 
--   **Programming Language:** Java
--   **Testing Framework:** TestNG
--   **IDE:** Eclipse (can also be used with other Java IDEs)
--   **Build Tool:** Maven, if the project is configured as a Maven
-    project
+-   **User Registration:** Registers a new email and password, while
+    rejecting empty fields, invalid email formats, and an already
+    registered email.
+-   **User Login:** Validates user credentials and tracks login status.
+-   **User Logout:** Logs out a signed-in user and rejects logout
+    attempts when no user is logged in.
+-   **Product Management:** Displays available products, searches for
+    products, and allows users to select an available product.
+-   **Payment Validation:** Allows payment only when the user is logged
+    in and has selected a product.
 
-## File Structure
+## Technologies Used
+
+-   Java
+-   TestNG
+-   Java `ArrayList`
+
+## Project Structure
 
 ``` text
-src
-└── test
-    └── java
-        └── com
-            └── Ecommerce
-                └── RegistrationTest.java
+Ecommerce/
+├── EcommerceApp.java
+├── RegistrationTest.java
+├── LoginTest.java
+├── LogoutTest.java
+├── ProductsTest.java
+└── PaymentTest.java
 ```
 
-The test class uses an `EcommerceApp` class, which must be available in
-the project. It should contain the
-`register(String email, String password)` method and return a boolean
-result.
+All classes in the supplied source files use the package
+`com.Ecommerce`.
 
-## Test Cases
+## Available Products
 
-  ----------------------------------------------------------------------------------------
-  Test Method                     Test Scenario     Test Data            Expected Result
-  ------------------------------- ----------------- -------------------- -----------------
-  `validRegistration()`           Register with     `user@gmail.com`,    Registration
-                                  valid details     `12345`              returns `true`
+-   Laptop
+-   Mobile
+-   Headphones
+-   Keyboard
 
-  `existingEmailRegistration()`   Register with an  `admin@gmail.com`,   Registration
-                                  existing email    `12345`              returns `false`
+## Test Coverage
 
-  `invalidEmailRegistration()`    Register with an  `usergmail.com`,     Registration
-                                  invalid email     `12345`              returns `false`
-                                  format                                 
+  -----------------------------------------------------------------------
+  Test Class                          Scenarios
+  ----------------------------------- -----------------------------------
+  `RegistrationTest`                  Valid registration, existing email,
+                                      invalid email, and empty
+                                      registration fields
 
-  `emptyRegistrationFields()`     Submit empty      Empty email and      Registration
-                                  registration      password             returns `false`
-                                  fields                                 
-  ----------------------------------------------------------------------------------------
+  `LoginTest`                         Valid login, invalid login, empty
+                                      login fields, and login status
+                                      verification
 
-## How the Tests Work
+  `LogoutTest`                        Successful logout, logout status
+                                      verification, and logout without
+                                      login
 
--   `@BeforeMethod` runs the `setup()` method before each test.
--   The setup method creates a new `EcommerceApp` object.
--   `@Test` marks each method as a TestNG test case.
--   `Assert.assertTrue()` checks that a result is `true`.
--   `Assert.assertFalse()` checks that a result is `false`.
+  `ProductsTest`                      Display products, search for a
+                                      product, select a product, and
+                                      search for an unavailable product
 
-## Prerequisites
-
-1.  Install a compatible Java Development Kit (JDK).
-2.  Open the project in Eclipse or another Java IDE.
-3.  Add TestNG to the project.
-4.  Ensure the `EcommerceApp` class is present and implements the
-    expected registration behaviour.
-5.  If using Maven, ensure the `pom.xml` includes the TestNG dependency
-    and test configuration.
+  `PaymentTest`                       Successful payment, payment without
+                                      login, and payment without product
+                                      selection
+  -----------------------------------------------------------------------
 
 ## How to Run
 
-### In Eclipse
+1.  Open the project in Eclipse or another Java IDE.
+2.  Make sure Java and the TestNG library are configured.
+3.  Keep the source files in the `com.Ecommerce` package.
+4.  Right-click an individual test class and select **Run As → TestNG
+    Test**.
+5.  Review the TestNG results.
 
-1.  Open the project in Eclipse.
-2.  Locate `RegistrationTest.java` under the test source folder.
-3.  Right-click the file.
-4.  Select **Run As → TestNG Test**.
-5.  Check the TestNG results in the Results view.
+## Sample Login Credentials
 
-### Using Maven
+-   **Email:** `admin@gmail.com`
+-   **Password:** `12345`
 
-If the project is configured with the TestNG Maven dependency and
-Surefire plugin, run:
+## Notes
 
-``` bash
-mvn test
-```
+-   This is a basic learning/demo application.
+-   The application uses in-memory data and does not connect to a
+    database.
+-   The payment method checks login and product-selection status; it
+    does not process a real payment.
 
-## Expected Result
+## Author
 
-All four registration test methods should pass when the
-`EcommerceApp.register()` method behaves as described in the test cases.
-
-## Scope
-
-This README describes the registration test class provided. It does not
-document implementation details of the login, products, payment, or
-logout modules.
+Suraj Kadam
